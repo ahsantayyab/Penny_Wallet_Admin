@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* The same colours as the Penny Wallet website and app. */
+:root {
+  color-scheme: light;
+  --background: #f4f8f8;
+  --surface: #ffffff;
+  --soft: #edf3f2;
+  --ink: #0e2221;
+  --muted: #546866;
+  --line: #dfe8e7;
+  --primary: #0b655d;
+  --primary-dark: #084c46;
+  --on-primary: #ffffff;
+  --primary-soft: #e0f0ed;
+  --copper: #944719;
+  --copper-soft: #fbeade;
+  --positive: #13693f;
+  --positive-soft: #e0f3e8;
+  --danger: #b3261e;
+  --on-danger: #ffffff;
+  --danger-soft: #fbe6e4;
+  --deep: #07383a;
+  --card-shadow: 0 1px 2px rgb(7 56 58 / 0.05), 0 8px 24px -14px rgb(7 56 58 / 0.16);
+  /* Graph colours, always used in this order. Checked for colour-blind readers. */
+  --series-1: #008c7d;
+  --series-2: #c25a22;
+  --series-3: #4a63d0;
+  --series-4: #b58a00;
+}
+
+/* Dark is for the screen only. Paper and PDFs are always white. */
+@media not print {
+  .dark {
+    color-scheme: dark;
+    --background: #0b1212;
+    --surface: #141d1d;
+    --soft: #1e2a29;
+    --ink: #edf3f2;
+    --muted: #9db0ad;
+    --line: #283635;
+    --primary: #5cc5b8;
+    --primary-dark: #7ad6ca;
+    --on-primary: #05211e;
+    --primary-soft: #163734;
+    --copper: #e8a273;
+    --copper-soft: #3a2619;
+    --positive: #6fd39b;
+    --positive-soft: #143324;
+    --danger: #ff8a80;
+    --on-danger: #2a0907;
+    --danger-soft: #3d1c1a;
+    --deep: #0a2425;
+    --card-shadow: none;
+    --series-1: #23a094;
+    --series-2: #d06c34;
+    --series-3: #7a84ea;
+    --series-4: #b08a20;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-soft: var(--soft);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-on-primary: var(--on-primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-copper: var(--copper);
+  --color-copper-soft: var(--copper-soft);
+  --color-positive: var(--positive);
+  --color-positive-soft: var(--positive-soft);
+  --color-danger: var(--danger);
+  --color-on-danger: var(--on-danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-deep: var(--deep);
+  --shadow-card: var(--card-shadow);
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+}
+
+/* In the base layer, so a class such as border-primary can still change it. */
+@layer base {
+  *, ::before, ::after {
+    border-color: var(--line);
+  }
+}
+
+h1, h2 {
+  letter-spacing: -0.015em;
+}
+
+button:not(:disabled), summary {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+@page {
+  margin: 14mm;
+}
+
+@media print {
+  :root {
+    --background: #ffffff;
+    --card-shadow: none;
+  }
+  body {
+    font-size: 11px;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  /* Whole cards and rows stay on one page, and table headings repeat. */
+  section, tr, .keep {
+    break-inside: avoid;
+  }
+  h2 {
+    break-after: avoid;
+  }
+  th, td {
+    padding: 6px 8px !important;
+  }
+}
